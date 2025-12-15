@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วัดมหาพุทธาราม (วัดพระโต) - 360 Virtual Tour</title>
+    
+    <!-- Google Fonts: Sarabun -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (สำหรับการตกแต่งที่สวยงามและรวดเร็ว) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Config Tailwind Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        temple: {
+                            gold: '#D4AF37',
+                            dark: '#5D4037',
+                            light: '#FFF8E1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body {
+            background-color: #f3f4f6;
+            background-image: url("https://www.transparenttextures.com/patterns/white-diamond.png");
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* จัดการ Modal Animation */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header / Banner -->
+    <header class="bg-gradient-to-r from-temple-gold to-orange-500 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-4 py-8 relative z-10 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-2 drop-shadow-md">วัดมหาพุทธาราม (วัดพระโต)</h1>
+            <p class="text-lg md:text-xl font-light opacity-90">จังหวัดศรีสะเกษ</p>
+            <div class="mt-4 inline-block bg-white text-orange-600 px-4 py-1 rounded-full text-sm font-semibold shadow-sm">
+                ท่องเที่ยววิถีพุทธ ทัวร์เสมือนจริง
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Card 1: ประวัติวัด -->
+            <div onclick="openModal('history')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer border-t-4 border-orange-500 shadow-md flex flex-col items-center text-center group">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-orange-200 transition">
+                    <span class="text-3xl">📜</span>
+                </div>
+                <h3 class="text-xl font-bold text-temple-dark mb-2">ประวัติวัด</h3>
+                <p class="text-sm text-gray-500">ตำนานหลวงพ่อโต คู่บ้านคู่เมืองศรีสะเกษ</p>
+                <button class="mt-4 text-orange-500 text-sm font-semibold group-hover:underline">อ่านเพิ่มเติม &rarr;</button>
+            </div>
+
+            <!-- Card 2: ทัวร์ 360 (Highlight) -->
+            <div onclick="openModal('tour360')" class="card-hover bg-temple-light rounded-2xl p-6 cursor-pointer border-2 border-temple-gold shadow-lg flex flex-col items-center text-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-red-500 text-white text-xs px-2 py-1 rounded-bl-lg font-bold">แนะนำ</div>
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition">
+                    <span class="text-4xl animate-spin-slow">🔄</span>
+                </div>
+                <h3 class="text-2xl font-bold text-orange-700 mb-2">ทัวร์ 360°</h3>
+                <p class="text-sm text-gray-600">ชมวิหารและบรรยากาศเสมือนจริง</p>
+                <button class="mt-4 bg-orange-500 text-white px-4 py-2 rounded-full text-sm hover:bg-orange-600 transition shadow">เริ่มทัวร์ทันที</button>
+            </div>
+
+             <!-- Card 3: จุดทำบุญ -->
+             <div onclick="openModal('merit')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer border-t-4 border-yellow-500 shadow-md flex flex-col items-center text-center group">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-yellow-200 transition">
+                    <span class="text-3xl">🙏</span>
+                </div>
+                <h3 class="text-xl font-bold text-temple-dark mb-2">จุดทำบุญ</h3>
+                <p class="text-sm text-gray-500">ถวายสังฆทาน ปิดทองพระ เสริมสิริมงคล</p>
+                <button class="mt-4 text-yellow-600 text-sm font-semibold group-hover:underline">ดูรายละเอียด &rarr;</button>
+            </div>
+
+            <!-- Card 4: สิ่งอำนวยความสะดวก -->
+            <div onclick="openModal('facilities')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer border-t-4 border-blue-400 shadow-md flex flex-col items-center text-center group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-200 transition">
+                    <span class="text-3xl">ℹ️</span>
+                </div>
+                <h3 class="text-xl font-bold text-temple-dark mb-2">บริการ & อำนวยความสะดวก</h3>
+                <p class="text-sm text-gray-500">แผนที่ ห้องน้ำ ที่จอดรถ</p>
+                <button class="mt-4 text-blue-500 text-sm font-semibold group-hover:underline">ดูข้อมูล &rarr;</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-temple-dark text-white py-6 text-center text-sm opacity-90">
+        <p>&copy; 2024 วัดมหาพุทธาราม (วัดพระโต) จ.ศรีสะเกษ</p>
+        <p class="text-gray-400 text-xs mt-1">ออกแบบเพื่อการส่งเสริมการท่องเที่ยวทางวัฒนธรรม</p>
+    </footer>
+
+    <!-- MODAL (หน้าต่างเด้ง) -->
+    <div id="modal-overlay" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm p-4" onclick="closeModal(event)">
+        <div class="modal-content bg-white w-full max-w-5xl h-[90vh] md:h-auto md:max-h-[95vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden relative" onclick="event.stopPropagation()">
+            
+            <!-- Modal Header -->
+            <div class="bg-temple-light p-4 border-b border-gray-200 flex justify-between items-center shrink-0">
+                <h2 id="modal-title" class="text-xl md:text-2xl font-bold text-temple-dark flex items-center gap-2">
+                    <!-- Title injected via JS -->
+                </h2>
+                <button onclick="forceClose()" class="text-gray-500 hover:text-red-500 transition focus:outline-none bg-white rounded-full p-1 hover:bg-red-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-8 md:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-0 md:p-6 overflow-y-auto flex-grow bg-gray-50">
+                <!-- Content injected via JS -->
+            </div>
+
+            <!-- Modal Footer (Optional, can be removed for full screen map feel) -->
+            <div class="bg-white p-3 text-right border-t border-gray-100 shrink-0">
+                <button onclick="forceClose()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition text-sm">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script>
+        // ข้อมูลเนื้อหา (Content Data)
+        const contents = {
+            history: {
+                title: '📜 ประวัติวัดมหาพุทธาราม',
+                html: `
+                    <div class="p-6 space-y-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Phra_To_01.jpg/800px-Phra_To_01.jpg" alt="หลวงพ่อโต" class="w-full h-64 object-cover rounded-xl shadow-md">
+                        <p class="text-lg leading-relaxed">
+                            <span class="font-bold text-orange-600">วัดมหาพุทธาราม</span> หรือที่ชาวบ้านนิยมเรียกกันว่า <span class="font-bold">"วัดพระโต"</span> เป็นวัดคู่บ้านคู่เมืองจังหวัดศรีสะเกษ สร้างขึ้นตั้งแต่ปี พ.ศ. 2328
+                        </p>
+                        <div class="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-500">
+                            <h4 class="font-bold text-lg mb-2">สิ่งศักดิ์สิทธิ์สำคัญ</h4>
+                            <p>เป็นที่ประดิษฐาน <strong>"หลวงพ่อโต"</strong> พระพุทธรูปปางมารวิชัยองค์ใหญ่ ซึ่งเป็นที่เคารพสักการะอย่างยิ่งของชาวศรีสะเกษและจังหวัดใกล้เคียง</p>
+                        </div>
+                        <p class="text-gray-600">ในวันสำคัญทางศาสนา จะมีพุทธศาสนิกชนจำนวนมากหลั่งไหลเข้ามากราบไหว้ขอพร เพื่อความเป็นสิริมงคลแก่ตนเองและครอบครัว</p>
+                    </div>
+                `
+            },
+            tour360: {
+                title: '🔄 ทัวร์เสมือนจริง 360 องศา (Matterport)',
+                html: `
+                    <div class="w-full h-full flex flex-col bg-black">
+                         <!-- Matterport Iframe -->
+                        <div class="relative w-full flex-grow h-[60vh] md:h-[70vh]">
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                src="https://my.matterport.com/show/?m=dP6UBn6DKiB&play=1&qs=1" 
+                                frameborder="0" 
+                                allowfullscreen 
+                                allow="xr-spatial-tracking"
+                                class="absolute inset-0 w-full h-full"
+                            ></iframe>
+                        </div>
+                        <div class="bg-gray-900 text-gray-400 text-center py-2 text-xs">
+                            💡 ใช้นิ้วเลื่อนเพื่อหมุนภาพ | จีบนิ้วเพื่อซูม | กดที่วงกลมเพื่อเดินสำรวจ
+                        </div>
+                    </div>
+                `
+            },
+            merit: {
+                title: '🙏 จุดทำบุญภายในวัด',
+                html: `
+                    <div class="p-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                                <h4 class="font-bold text-lg text-yellow-800 mb-2">1. วิหารหลวงพ่อโต</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ปิดทองพระพุทธรูป</li>
+                                    <li>ถวายดอกไม้ ธูป เทียน</li>
+                                    <li>เสี่ยงเซียมซี</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                                <h4 class="font-bold text-lg text-yellow-800 mb-2">2. ศาลาการเปรียญ</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ถวายสังฆทาน</li>
+                                    <li>บริจาคค่าน้ำ-ค่าไฟ</li>
+                                    <li>ทำบุญกระเบื้องหลังคา</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-green-100 rounded-lg text-green-800 text-center">
+                            <span class="font-bold">Scan QR Code</span> เพื่อร่วมทำบุญผ่าน e-Donation ได้ที่จุดประชาสัมพันธ์
+                        </div>
+                    </div>
+                `
+            },
+            facilities: {
+                title: 'ℹ️ จุดบริการและสิ่งอำนวยความสะดวก',
+                html: `
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-2xl">🚗</div>
+                            <div>
+                                <h4 class="font-bold">ลานจอดรถ</h4>
+                                <p class="text-sm text-gray-600">รองรับรถยนต์ได้กว่า 50 คัน บริเวณด้านหลังวัดและข้างกำแพงวัด</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-2xl">🚻</div>
+                            <div>
+                                <h4 class="font-bold">ห้องสุขา</h4>
+                                <p class="text-sm text-gray-600">สะอาด ถูกสุขอนามัย แยกชาย-หญิง ตั้งอยู่ทางทิศตะวันออก</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-2xl">♿</div>
+                            <div>
+                                <h4 class="font-bold">ทางลาดวีลแชร์</h4>
+                                <p class="text-sm text-gray-600">มีทางลาดสำหรับผู้สูงอายุและผู้พิการเข้าสู่วิหาร</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const modal = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(key) {
+            const data = contents[key];
+            if(!data) return;
+
+            modalTitle.innerHTML = data.title;
+            modalBody.innerHTML = data.html;
+
+            // ปรับ Padding ของ Modal Body ตามเนื้อหา (ถ้าเป็นทัวร์ 360 ให้เต็มจอ ไม่มี padding)
+            if (key === 'tour360') {
+                modalBody.classList.remove('md:p-6');
+                modalBody.classList.add('p-0');
+            } else {
+                modalBody.classList.add('md:p-6');
+                modalBody.classList.remove('p-0');
+            }
+
+            // แสดง Modal
+            modal.classList.add('active');
+        }
+
+        function forceClose() {
+            modal.classList.remove('active');
+            
+            // ล้างข้อมูลเพื่อหยุดวิดีโอ/iframe
+            setTimeout(() => {
+                modalBody.innerHTML = ""; 
+            }, 300);
+        }
+
+        function closeModal(event) {
+            if (event.target === modal) {
+                forceClose();
+            }
+        }
+    </script>
+</body>
+</html>
